@@ -15,9 +15,11 @@ include "post-config";
 
 pair R = addPoints(P, Q);
 
-dot(P); label("$P$", P, SSE);
-dot(Q); label("Q", Q, NNE);
-dot(R); label("$P+Q$", R,NE);
+dot(P); label("$P=(x_1,y_1)$", P, 2*SSE);
+dot(Q); label("$Q=(x_2,y_2)$", Q, 2.5*E + 0.6*S);
+dot(R); label("$P+Q=(x_3,y_3)$", R, NE);
 
-draw(graph(lineFrom(P,Q), -1.6, 2.4));
+draw(graph(lineFrom(P,Q), -2, 2.8));
 dot(inv(R)); draw((R -- inv(R)), dashed);
+
+shipout(format="svg", bbox(Fill(white)));
